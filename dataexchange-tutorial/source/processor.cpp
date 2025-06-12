@@ -11,6 +11,10 @@
 namespace Steinberg::Tutorial {
 
 //------------------------------------------------------------------------
+static constexpr Vst::DataExchangeBlock kInvalidDataExchangeBlock = {
+	nullptr, 0, Vst::InvalidDataExchangeBlockID};
+
+//------------------------------------------------------------------------
 // DataExchangeProcessor
 //------------------------------------------------------------------------
 DataExchangeProcessor::DataExchangeProcessor ()
@@ -79,7 +83,11 @@ tresult PLUGIN_API DataExchangeProcessor::setActive (TBool state)
 	if (state)
 		dataExchange->onActivate (processSetup);
 	else
+	{
 		dataExchange->onDeactivate ();
+		currentExchangeBlock = kInvalidDataExchangeBlock;
+	}
+
 	return AudioEffect::setActive (state);
 }
 
